@@ -28,3 +28,19 @@ Repositório oficial de laboratórios práticos da disciplina **Modelos Preditiv
 
 * **Ambiente:** Google Colab (Python 3)
 * **Bibliotecas:** `pandas`, `numpy`, `scikit-learn` (e `pycaret` / `google-genai` nas etapas avançadas de AutoML e Agentic Analytics)
+
+---
+
+## 📋 Cenário de Negócio & Dicionário de Dados (Labs 01 e 02)
+
+Os laboratórios simulam a operação comercial **B2B de Saúde Animal**, acompanhando 18 meses de pedidos realizados por **Clínicas Veterinárias**, **Pet Shops**, **Hospitais Veterinários** e **Distribuidores Agro**.
+
+* **Decisões de Negócio:**
+  1. **Previsão de Demanda (`demanda_prox_mes`):** Antecipar o volume de doses do próximo mês para evitar ruptura de estoque.
+  2. **Prevenção de Churn (`churn_90d`):** Identificar contas com risco de cancelar/parar de comprar nos próximos 90 dias.
+* **Principais Colunas:**
+  * `pedido_id`, `cliente_id`, `data_pedido`: identificadores e data da transação.
+  * `canal`, `regiao`, `categoria_produto`: perfil do cliente e linha de produto (*Vacina Polivalente*, *Antiparasitário Oral*, *Antibiótico Injetável*, *Suplemento Nutricional*).
+  * `qtd_doses`, `preco_unitario`, `desconto_pct`, `valor_total`: volume e faturamento do pedido.
+  * `reclamacoes_90d`: chamados de suporte/atendimento nos últimos 90 dias.
+  * `data_encerramento_conta`: data de encerramento pós-cancelamento *(armadilha de Data Leakage no Lab 01)*.
