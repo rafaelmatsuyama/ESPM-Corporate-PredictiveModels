@@ -12,6 +12,7 @@ Repositório oficial de laboratórios práticos da disciplina **Modelos Preditiv
 | :---: | :---: | :--- | :--- | :--- |
 | **01** | **Lab 01** | Diagnóstico e Saneamento de Dados (EDA & *Data Leakage*) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rafaelmatsuyama/ESPM-Corporate-PredictiveModels/blob/main/lab01-eda-saneamento/Lab%2001%20-%20Colab%20Notebook.ipynb) | [Roteiro Aluno](lab01-eda-saneamento/Lab%2001%20-%20Roteiro%20Aluno.md) |
 | **01** | **Lab 02** | Engenharia de Atributos (*Feature Engineering*) e Split Treino/Teste | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rafaelmatsuyama/ESPM-Corporate-PredictiveModels/blob/main/lab02-feature-engineering/Lab%2002%20-%20Colab%20Notebook.ipynb) | [Roteiro Aluno](lab02-feature-engineering/Lab%2002%20-%20Roteiro%20Aluno.md) |
+| **02** | **Lab 03** | Previsão de Demanda B2B com Regressão, Split Temporal e Auditoria de Resíduos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rafaelmatsuyama/ESPM-Corporate-PredictiveModels/blob/main/lab03-regressao-demanda/Lab%2003%20-%20Colab%20Notebook.ipynb) | [Roteiro Aluno](lab03-regressao-demanda/Lab%2003%20-%20Roteiro%20Aluno.md) |
 
 ---
 
