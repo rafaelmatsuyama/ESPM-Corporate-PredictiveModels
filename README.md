@@ -2,7 +2,7 @@
 
 Repositório oficial de laboratórios práticos da disciplina **Modelos Preditivos para a Tomada de Decisão** (MBA em Inteligência de Dados Aplicada aos Negócios — ESPM).
 
-> **Zero setup local:** Todos os laboratórios foram desenhados para execução direta no **Google Colab** com geração automática da base de dados sintética na primeira célula. Basta clicar no botão **Open in Colab** correspondente à aula.
+> **Zero setup local:** Todos os laboratórios foram desenhados para execução direta no **Google Colab** com carga automática da base de dados B2B diretamente do repositório na primeira célula. Basta clicar no botão **Open in Colab** correspondente à aula.
 
 ---
 
@@ -22,7 +22,7 @@ Repositório oficial de laboratórios práticos da disciplina **Modelos Preditiv
 
 1. Clique no botão **Open in Colab** do laboratório desejado na tabela acima.
 2. No menu do Colab, salve uma cópia no seu Google Drive (`Arquivo > Salvar uma cópia no Drive` ou `File > Save a copy in Drive`).
-3. Execute a **Célula 1 (Setup)** para gerar e carregar automaticamente a base sintética B2B de saúde animal.
+3. Execute a **Célula 1 (Setup)** para carregar automaticamente a base B2B de saúde animal (`msd_pedidos_b2b.csv` no Lab 01 e `msd_pedidos_limpo.csv` nos Labs 02 a 05).
 4. Siga o passo a passo guiado no próprio notebook e no respectivo `Roteiro Aluno.md`.
 
 ---
@@ -30,20 +30,25 @@ Repositório oficial de laboratórios práticos da disciplina **Modelos Preditiv
 ## 🛠️ Stack Utilizada
 
 * **Ambiente:** Google Colab (Python 3)
-* **Bibliotecas:** `pandas`, `numpy`, `scikit-learn` (e `pycaret` / `google-genai` nas etapas avançadas de AutoML e Agentic Analytics)
+* **Bibliotecas:** `pandas`, `numpy`, `scikit-learn`, `matplotlib` (e `pycaret` / `google-genai` nas etapas avançadas de AutoML e Agentic Analytics)
 
 ---
 
-## 📋 Cenário de Negócio & Dicionário de Dados (Labs 01 e 02)
+## 📋 Cenário de Negócio & Dicionário de Dados (Labs 01 a 05)
 
-Os laboratórios simulam a operação comercial **B2B de Saúde Animal**, acompanhando 18 meses de pedidos realizados por **Clínicas Veterinárias**, **Pet Shops**, **Hospitais Veterinários** e **Distribuidores Agro**.
+Os laboratórios simulam a operação comercial **B2B de Saúde Animal**, acompanhando 18 meses (`1.790` pedidos saneados de `180` clientes) realizados por **Clínicas Veterinárias**, **Pet Shops**, **Hospitais Veterinários** e **Distribuidores Agro**.
 
-* **Decisões de Negócio:**
-  1. **Previsão de Demanda (`demanda_prox_mes`):** Antecipar o volume de doses do próximo mês para evitar ruptura de estoque.
-  2. **Prevenção de Churn (`churn_90d`):** Identificar contas com risco de cancelar/parar de comprar nos próximos 90 dias.
-* **Principais Colunas:**
+* **Jornada de Decisões de Negócio por Lab:**
+  1. **Lab 01 — Diagnóstico & Saneamento:** Auditoria de qualidade, outliers, duplicatas e bloqueio de *Data Leakage* (`data_encerramento_conta`).
+  2. **Lab 02 — Engenharia de Atributos:** Criação de sinais de recência (`dias_desde_ultimo_pedido`), sazonalidade (`is_campanha_vacinal`) e eficiência (`valor_por_dose`), além do comparativo entre Split Aleatório e Temporal.
+  3. **Lab 03 — Previsão de Demanda (`demanda_prox_mes`):** Regressão Linear Múltipla, `Ridge` e `DecisionTreeRegressor` em Split Temporal, com auditoria financeira de resíduos por canal.
+  4. **Lab 04 — Propensão a Churn (`churn_90d`):** Classificação (`Logística`, `KNN`, `Árvore`), remoção de *leakage* futuro (`demanda_prox_mes`), superação do Paradoxo da Acurácia (`~11%` de churn), `ROC-AUC` e calibração de **Threshold por ROI líquido** (custo de abordagem vs. margem recuperada).
+  5. **Lab 05 (Bônus) — Segmentação RFM & Gôndolas Pet:** Clusterização não-supervisionada (`K-Means` sobre Recência, Frequência e Monetário gerando `cluster_rfm`) e *Market Basket Analysis* (`Suporte`, `Confiança` e `Lift`) comparando pedidos unitários do ERP contra `600` cupons simulados multi-SKU de PDV (*Shampoo Dermatológico*, *Petisco Funcional* e linhas veterinárias).
+* **Principais Colunas da Base Oficial (`msd_pedidos_b2b.csv` / `msd_pedidos_limpo.csv`):**
   * `pedido_id`, `cliente_id`, `data_pedido`: identificadores e data da transação.
   * `canal`, `regiao`, `categoria_produto`: perfil do cliente e linha de produto (*Vacina Polivalente*, *Antiparasitário Oral*, *Antibiótico Injetável*, *Suplemento Nutricional*).
   * `qtd_doses`, `preco_unitario`, `desconto_pct`, `valor_total`: volume e faturamento do pedido.
   * `reclamacoes_90d`: chamados de suporte/atendimento nos últimos 90 dias.
-  * `data_encerramento_conta`: data de encerramento pós-cancelamento *(armadilha de Data Leakage no Lab 01)*.
+  * `demanda_prox_mes`: volume futuro do mês seguinte *(alvo do Lab 03; removida no Lab 04 para evitar Data Leakage)*.
+  * `churn_90d`: indicador binário de cancelamento/abandono em 90 dias *(alvo do Lab 04)*.
+  * `data_encerramento_conta`: data de encerramento pós-cancelamento *(armadilha de Data Leakage no Lab 01, já removida em `msd_pedidos_limpo.csv`)*.
